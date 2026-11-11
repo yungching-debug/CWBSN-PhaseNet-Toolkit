@@ -391,6 +391,7 @@ async function loadStudentCloudClass(){
  renderStudentUnits();
 }
 
+const standaloneUnit5={id:'standalone-unit-5',name:'Unit 5：Personal Characteristics 個人特質',words:[{"en":"kind","zh":"善良的"},{"en":"careless","zh":"粗心的"},{"en":"careful","zh":"小心謹慎的"},{"en":"funny","zh":"有趣的"},{"en":"proud","zh":"驕傲的"},{"en":"generous","zh":"大方的"},{"en":"selfish","zh":"自私的"},{"en":"nice","zh":"好的；和善的"},{"en":"famous","zh":"有名的"},{"en":"poor","zh":"貧窮的"},{"en":"rich","zh":"有錢的"},{"en":"friendly","zh":"友善的"},{"en":"hard-working","zh":"努力的"},{"en":"lazy","zh":"懶惰的"},{"en":"polite","zh":"有禮貌的"},{"en":"popular","zh":"受歡迎的"},{"en":"lonely","zh":"孤單的"},{"en":"lovely","zh":"讓人喜愛的"},{"en":"shy","zh":"害羞的"},{"en":"successful","zh":"成功的"},{"en":"crazy","zh":"瘋狂的"}]};
 const defaults=[{en:'hungry',zh:'飢餓的'},{en:'library',zh:'圖書館'},{en:'beautiful',zh:'漂亮的'},{en:'elephant',zh:'大象'},{en:'breakfast',zh:'早餐'},{en:'hospital',zh:'醫院'}];
 let units=null;
 try{units=JSON.parse(safeStore.get('wordAdventureUnits')||'null')}catch(e){units=null}
@@ -428,6 +429,7 @@ function escapeHtml(s){
 }
 
 function getCurrentUnit(){
+ if(currentUnitId===standaloneUnit5.id)return standaloneUnit5;
  if(!Array.isArray(units)||units.length===0){
   const fresh={id:'unit-'+Date.now(),name:'Unit 1',words:[],draftWords:[]};
   units=[fresh];
@@ -619,14 +621,14 @@ function renderTable(){
 }
 function renderStudentUnits(){
   const box=document.getElementById('studentUnitGrid');box.innerHTML='';
-  units.forEach(u=>{
+  [...units.filter(u=>u.id!==standaloneUnit5.id),standaloneUnit5].forEach(u=>{
     const b=document.createElement('button');b.className='unit-choice';
     b.innerHTML='<strong style="font-size:20px">'+escapeHtml(u.name)+'</strong><div class="mini" style="margin-top:6px">'+u.words.length+' 個單字</div>';
     b.onclick=()=>selectStudentUnit(u.id);box.appendChild(b);
   });
 }
 function selectStudentUnit(id){
-  currentUnitId=id;persistUnits();words=getCurrentUnit().words;openStageSelect();
+  currentUnitId=id;if(id!==standaloneUnit5.id)persistUnits();words=getCurrentUnit().words;openStageSelect();
 }
 function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
 function openStageSelect(){document.getElementById('selectedUnitLabel').textContent='📚 '+getCurrentUnit().name+'｜'+getCurrentUnit().words.length+' 個單字';show('stageSelect')}
