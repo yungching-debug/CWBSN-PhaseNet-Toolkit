@@ -392,6 +392,7 @@ async function loadStudentCloudClass(){
 }
 
 const standaloneUnit5={id:'standalone-unit-5',name:'Unit 5：Personal Characteristics 個人特質',words:[{"en":"kind","zh":"善良的"},{"en":"careless","zh":"粗心的"},{"en":"careful","zh":"小心謹慎的"},{"en":"funny","zh":"有趣的"},{"en":"proud","zh":"驕傲的"},{"en":"generous","zh":"大方的"},{"en":"selfish","zh":"自私的"},{"en":"nice","zh":"好的；和善的"},{"en":"famous","zh":"有名的"},{"en":"poor","zh":"貧窮的"},{"en":"rich","zh":"有錢的"},{"en":"friendly","zh":"友善的"},{"en":"hard-working","zh":"努力的"},{"en":"lazy","zh":"懶惰的"},{"en":"polite","zh":"有禮貌的"},{"en":"popular","zh":"受歡迎的"},{"en":"lonely","zh":"孤單的"},{"en":"lovely","zh":"讓人喜愛的"},{"en":"shy","zh":"害羞的"},{"en":"successful","zh":"成功的"},{"en":"crazy","zh":"瘋狂的"}]};
+const standaloneUnits=[standaloneUnit5,...[{"id":"standalone-unit-6","name":"Unit 6：Health 健康","words":[{"en":"cancer","zh":"癌症"},{"en":"cold","zh":"感冒"},{"en":"comfortable","zh":"舒服的"},{"en":"cough","zh":"咳嗽"},{"en":"cure","zh":"治癒"},{"en":"death","zh":"死亡"},{"en":"dizzy","zh":"暈眩的"},{"en":"fever","zh":"發燒"},{"en":"flu","zh":"流行性感冒"},{"en":"headache","zh":"頭痛"},{"en":"health","zh":"健康"},{"en":"healthy","zh":"健康的"},{"en":"ill","zh":"疾病的"},{"en":"life","zh":"生命"},{"en":"medicine","zh":"藥品"},{"en":"pain","zh":"疼痛"},{"en":"pale","zh":"蒼白的"},{"en":"recover","zh":"恢復"},{"en":"runny nose","zh":"流鼻水"},{"en":"sick","zh":"生病的、不舒服的"},{"en":"sore throat","zh":"喉嚨痛"},{"en":"stomachache","zh":"胃痛"},{"en":"strong","zh":"強壯的"},{"en":"tired","zh":"疲倦的"},{"en":"toothache","zh":"牙痛"},{"en":"weak","zh":"虛弱的"},{"en":"well","zh":"良好地、健康的"},{"en":"wound","zh":"傷口"}]},{"id":"standalone-unit-7","name":"Unit 7：Time 時間","words":[{"en":"afternoon","zh":"下午"},{"en":"alarm clock","zh":"鬧鐘"},{"en":"evening","zh":"傍晚"},{"en":"clock","zh":"時鐘"},{"en":"dawn","zh":"黎明"},{"en":"dusk","zh":"黃昏"},{"en":"half","zh":"一半的"},{"en":"hour","zh":"小時"},{"en":"midnight","zh":"午夜"},{"en":"minute","zh":"分鐘"},{"en":"morning","zh":"早晨"},{"en":"night","zh":"夜晚"},{"en":"noon","zh":"正午"},{"en":"o’clock","zh":"……點鐘"},{"en":"quarter","zh":"15 分鐘（1/4 小時）"},{"en":"second","zh":"秒"},{"en":"stop watch","zh":"碼表"},{"en":"watch","zh":"手錶"}]},{"id":"standalone-unit-8","name":"Unit 8：Time Sequence 時間順序","words":[{"en":"ago","zh":"在……之前"},{"en":"already","zh":"已經"},{"en":"daily","zh":"每日的、每日"},{"en":"early","zh":"早的、提早"},{"en":"future","zh":"未來的"},{"en":"last","zh":"緊接前面的"},{"en":"later","zh":"之後的"},{"en":"moment","zh":"時刻"},{"en":"next","zh":"下一個的"},{"en":"now","zh":"現在"},{"en":"once","zh":"曾經"},{"en":"past","zh":"過去的"},{"en":"present","zh":"現在的"},{"en":"today","zh":"今天"},{"en":"tomorrow","zh":"明天"},{"en":"tonight","zh":"今晚"},{"en":"soon","zh":"很快地"},{"en":"yesterday","zh":"昨天"}]},{"id":"standalone-unit-9","name":"Unit 9：Calendar 日曆","words":[{"en":"week","zh":"週"},{"en":"weekday","zh":"星期一至五"},{"en":"Monday","zh":"星期一"},{"en":"Tuesday","zh":"星期二"},{"en":"Wednesday","zh":"星期三"},{"en":"Thursday","zh":"星期四"},{"en":"Friday","zh":"星期五"},{"en":"weekend","zh":"週末"},{"en":"Saturday","zh":"星期六"},{"en":"Sunday","zh":"星期日"},{"en":"month","zh":"月"},{"en":"January","zh":"一月"},{"en":"February","zh":"二月"},{"en":"March","zh":"三月"},{"en":"April","zh":"四月"},{"en":"May","zh":"五月"},{"en":"June","zh":"六月"},{"en":"July","zh":"七月"},{"en":"August","zh":"八月"},{"en":"September","zh":"九月"},{"en":"October","zh":"十月"},{"en":"November","zh":"十一月"},{"en":"December","zh":"十二月"},{"en":"year","zh":"年"},{"en":"spring","zh":"春天"},{"en":"summer","zh":"夏天"},{"en":"autumn","zh":"秋天"},{"en":"fall","zh":"秋天"},{"en":"winter","zh":"冬天"},{"en":"lunar calendar","zh":"農曆"},{"en":"day","zh":"日、天"},{"en":"century","zh":"世紀"}]},{"id":"standalone-unit-10","name":"Unit 10：Special Days 特殊的日子","words":[{"en":"birthday","zh":"生日"},{"en":"celebrate","zh":"慶祝"},{"en":"Chinese New Year","zh":"農曆新年"},{"en":"Chinese New Year’s Eve","zh":"除夕"},{"en":"Christmas","zh":"聖誕節"},{"en":"custom","zh":"習俗"},{"en":"culture","zh":"文化"},{"en":"Double Tenth Day","zh":"雙十節"},{"en":"Dragon-boat Festival","zh":"端午節"},{"en":"Easter","zh":"復活節"},{"en":"Father’s Day","zh":"父親節"},{"en":"festival","zh":"節慶"},{"en":"Halloween","zh":"萬聖夜"},{"en":"holiday","zh":"假日"},{"en":"Lantern Festival","zh":"元宵節"},{"en":"memory","zh":"回憶"},{"en":"Moon Festival","zh":"中秋節"},{"en":"Mother’s Day","zh":"母親節"},{"en":"New Year’s Day","zh":"新年"},{"en":"Teacher’s Day","zh":"教師節"},{"en":"Thanksgiving","zh":"感恩節"},{"en":"tradition","zh":"傳統"},{"en":"vacation","zh":"度假"},{"en":"Valentine’s Day","zh":"情人節"}]}]];
 const defaults=[{en:'hungry',zh:'飢餓的'},{en:'library',zh:'圖書館'},{en:'beautiful',zh:'漂亮的'},{en:'elephant',zh:'大象'},{en:'breakfast',zh:'早餐'},{en:'hospital',zh:'醫院'}];
 let units=null;
 try{units=JSON.parse(safeStore.get('wordAdventureUnits')||'null')}catch(e){units=null}
@@ -429,7 +430,7 @@ function escapeHtml(s){
 }
 
 function getCurrentUnit(){
- if(currentUnitId===standaloneUnit5.id)return standaloneUnit5;
+ const standalone=standaloneUnits.find(u=>u.id===currentUnitId);if(standalone)return standalone;
  if(!Array.isArray(units)||units.length===0){
   const fresh={id:'unit-'+Date.now(),name:'Unit 1',words:[],draftWords:[]};
   units=[fresh];
@@ -621,14 +622,14 @@ function renderTable(){
 }
 function renderStudentUnits(){
   const box=document.getElementById('studentUnitGrid');box.innerHTML='';
-  [...units.filter(u=>u.id!==standaloneUnit5.id),standaloneUnit5].forEach(u=>{
+  [...units.filter(u=>!standaloneUnits.some(s=>s.id===u.id)),...standaloneUnits].forEach(u=>{
     const b=document.createElement('button');b.className='unit-choice';
     b.innerHTML='<strong style="font-size:20px">'+escapeHtml(u.name)+'</strong><div class="mini" style="margin-top:6px">'+u.words.length+' 個單字</div>';
     b.onclick=()=>selectStudentUnit(u.id);box.appendChild(b);
   });
 }
 function selectStudentUnit(id){
-  currentUnitId=id;if(id!==standaloneUnit5.id)persistUnits();words=getCurrentUnit().words;openStageSelect();
+  currentUnitId=id;if(!standaloneUnits.some(u=>u.id===id))persistUnits();words=getCurrentUnit().words;openStageSelect();
 }
 function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
 function openStageSelect(){document.getElementById('selectedUnitLabel').textContent='📚 '+getCurrentUnit().name+'｜'+getCurrentUnit().words.length+' 個單字';show('stageSelect')}
